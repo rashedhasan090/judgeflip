@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "judgeflip"
+version = "0.1.0"
+description = "Audit LLM-as-judge pairwise logs for position, length and self-preference bias, and check whether the reported winner survives swap-consistency."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Rashed Hasan"}]
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["llm", "llm-as-judge", "evaluation", "bias", "pairwise", "bradley-terry"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/rashedhasan090/judgeflip"
+
+[project.scripts]
+judgeflip = "judgeflip.cli:main"
+
+[tool.setuptools]
+packages = ["judgeflip"]

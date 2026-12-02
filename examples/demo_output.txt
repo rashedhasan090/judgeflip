@@ -1,0 +1,46 @@
+judgeflip 0.1.0  file=examples/judgments.jsonl  judgments=480  skipped=0
+
+== Position bias ==
+first-shown wins: 74.2% (219/295) 95% CI [0.690, 0.789], p<0.001 vs 50%
+swap pairs (same prompt, both orders): 240
+swap-inconsistent: 61.7% (148/240) 95% CI [0.554, 0.676], p<0.001 vs 50%
+hard flips (winner reverses): 8.8% (21/240) 95% CI [0.058, 0.130], p<0.001 vs 50%
+hard flips favouring first slot: 19, second slot: 2
+  e.g. id=q001 baseline first -> baseline; ours first -> tie
+  e.g. id=q001 gpt-4o-mini first -> gpt-4o-mini; ours first -> tie
+  e.g. id=q001 baseline first -> tie; gpt-4o-mini first -> gpt-4o-mini
+
+== Length bias (words, length ratio >= 1.1) ==
+longer response wins: 46.4% (122/263) 95% CI [0.405, 0.524], p=0.267 vs 50%
+median longer/shorter ratio: 1.822
+
+== Self-preference ==
+judges: claude-3-5-sonnet (anthropic), gpt-4o (openai)
+gpt-4o-mini under same-family judge: 65.0% (104/160) 95% CI [0.573, 0.720], p<0.001 vs 50%
+gpt-4o-mini under other judges: 48.8% (78/160) 95% CI [0.411, 0.564], p=0.813 vs 50%
+  self-preference delta: +16.2%
+
+== Verdict robustness ==
+views: all = every judgment; original_order = logged A-first only; consistent = swap-inconsistent pairs as ties
+model                            BT all     WR  BT original_order     WR      BT consistent     WR
+gpt-4o-mini                        32.0  56.9%              -36.6  42.2%               13.0  52.8%
+baseline                          -11.6  47.5%              -17.6  46.2%               -4.3  49.1%
+ours                              -20.3  45.6%               54.2  61.6%               -8.7  48.1%
+ranking (all): gpt-4o-mini > baseline > ours
+ranking (original_order): ours > baseline > gpt-4o-mini
+ranking (consistent): gpt-4o-mini > baseline > ours
+top model flips across views: YES
+claim ours>baseline:
+  all             BT gap    -8.7  head-to-head: 49.7% (79.5/160) 95% CI [0.420, 0.574]
+  original_order  BT gap   +71.8  head-to-head: 65.0% (52/80) 95% CI [0.541, 0.746], p=0.00968 vs 50%  significant
+  consistent      BT gap    -4.3  head-to-head: 50.0% (80/160) 95% CI [0.423, 0.577], p=1 vs 50%
+  claim verdict: FLIPS
+
+== Flags ==
+[position] first-shown response wins 74.2% of decisive judgments
+[position] 61.7% of swapped pairs disagree with themselves
+[self-preference] gpt-4o-mini scores +16.2% higher under a same-family judge
+[verdict] top model depends on the view (all=gpt-4o-mini, original_order=ours, consistent=gpt-4o-mini)
+[verdict] claim ours>baseline holds in [original_order] but not in the swap-consistent view
+
+FAIL: inconsistency>0.3 (value 0.6167); claim-flip
